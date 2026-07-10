@@ -34,7 +34,7 @@ function App() {
 />
 
         <button onClick={adicionarTarefa}>
-  Adicionar
+  ➕ Adicionar Tarefa
 </button>
 
         <div className="lista">
