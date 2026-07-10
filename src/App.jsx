@@ -26,6 +26,15 @@ function App() {
 
   }
 
+  function removerTarefa(indexParaRemover) {
+
+  const novaLista = tarefas.filter((_, index) => {
+    return index !== indexParaRemover;
+  });
+
+  setTarefas(novaLista);
+
+}
   return (
     <div className="container">
 
@@ -40,18 +49,35 @@ function App() {
   placeholder="Digite uma tarefa..."
   value={tarefa}
   onChange={(e) => setTarefa(e.target.value)}
+  onKeyDown={(e) => {
+    if (e.key === "Enter") {
+      adicionarTarefa();
+    }
+  }}
 />
 
         <button onClick={adicionarTarefa}>
   ➕ Adicionar Tarefa
 </button>
 
-        <div className="lista">
+      <div className="lista">
 
   {tarefas.map((item, index) => (
-    <p key={index}>
-      ☐ {item}
-    </p>
+    <div
+      key={index}
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        marginBottom: "10px",
+      }}
+    >
+      <span>☐ {item}</span>
+
+      <button onClick={() => removerTarefa(index)}>
+        ❌
+      </button>
+    </div>
   ))}
 
 </div>
