@@ -10,6 +10,8 @@ function App() {
   return tarefasSalvas ? JSON.parse(tarefasSalvas) : [];
 });
 
+const [erro, setErro] = useState("");
+
   useEffect(() => {
     localStorage.setItem("tarefas", JSON.stringify(tarefas));
   }, [tarefas]);
@@ -17,12 +19,15 @@ function App() {
   function adicionarTarefa() {
 
     if (tarefa.trim() === "") {
-      return;
-    }
+  setErro("⚠️ Digite uma tarefa antes de adicionar.");
+  return;
+}
 
     setTarefas([...tarefas, tarefa]);
 
     setTarefa("");
+
+    setErro("");
 
   }
 
@@ -56,27 +61,30 @@ function App() {
   }}
 />
 
-        <button onClick={adicionarTarefa}>
+        <button className="botao-adicionar" onClick={adicionarTarefa}>
   ➕ Adicionar Tarefa
 </button>
+
+{erro && (
+  <p style={{ color: "red", marginTop: "10px" }}>
+    {erro}
+  </p>
+)}
 
       <div className="lista">
 
   {tarefas.map((item, index) => (
-    <div
-      key={index}
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        marginBottom: "10px",
-      }}
-    >
+    
+    <div key={index} className="item-tarefa">
+      
       <span>☐ {item}</span>
 
-      <button onClick={() => removerTarefa(index)}>
-        ❌
-      </button>
+      <button
+  className="botao-remover"
+  onClick={() => removerTarefa(index)}
+>
+  ❌
+</button>
     </div>
   ))}
 

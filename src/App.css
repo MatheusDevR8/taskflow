@@ -22,33 +22,26 @@ body{
 }
 
 .card{
-
   background:white;
-
   width:420px;
-
-  padding:30px;
-
-  border-radius:15px;
-
-  box-shadow:0px 10px 25px rgba(0,0,0,.1);
-
+  padding:35px;
+  border-radius:18px;
+  box-shadow:0 15px 35px rgba(0,0,0,.12);
 }
 
 h1{
-
   text-align:center;
-
-  margin-bottom:10px;
-
+  margin-bottom:8px;
+  color:#1f2937;
+  font-size:36px;
+  font-weight:bold;
 }
 
 p{
-
   text-align:center;
-
-  color:#777;
-
+  color:#6b7280;
+  margin-bottom:25px;
+  font-size:16px;
 }
 
 input{
@@ -59,7 +52,7 @@ input{
 
   padding:15px;
 
-  border:1px solid #ddd;
+  border:1px solid #f6f8f3;
 
   border-radius:10px;
 
@@ -67,36 +60,59 @@ input{
 
 }
 
-button{
+button {
+  border: none;
+  cursor: pointer;
+}
 
-  width:100%;
+.botao-adicionar {
+  width: 100%;
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+}
 
-  margin-top:15px;
-
-  padding:15px;
-
-  border:none;
-
-  border-radius:10px;
-
-  background:#2563eb;
-
-  color:white;
-
-  font-size:16px;
-
-  cursor:pointer;
-
+.botao-adicionar:hover {
+  background: #1d4ed8;
 }
 
 button:hover{
-
   background:#1d4ed8;
-
 }
 
 .lista{
 
   margin-top:30px;
 
+}
+.item-tarefa {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 10px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+
+.botao-remover {
+  width: 38px;
+  height: 38px;
+  background: #ef4444;
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+  .botao-remover:hover {
+  background: #dc2626;
+}
+
+.item-tarefa button:hover {
+  background: #d93636;
 }
