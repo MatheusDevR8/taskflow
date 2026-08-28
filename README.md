@@ -79,7 +79,7 @@ src/
 
 ## 📸 Captura de tela
 
-> Adicione aqui uma imagem da aplicação quando desejar.
+ ![alt text](image.png)
 
 ---
 
